@@ -6,7 +6,7 @@ window.SIMOBAT_CONFIG = {
      Kosongkan = MODE LOKAL (data hanya di browser perangkat itu).
      Isi       = MODE ONLINE (data & foto obat tersinkron di semua perangkat).
      Contoh: "https://simobat-uks-default-rtdb.asia-southeast1.firebasedatabase.app" */
-  databaseURL: "",
+  databaseURL: "https://simobat-18cf3-default-rtdb.asia-southeast1.firebasedatabase.app",
 
   /* Hash SHA-256 kode akses petugas. Bawaan = hash dari "UKS-2026".
      GANTI sebelum dipakai: buka SIMOBAT, tekan F12 > Console, ketik
