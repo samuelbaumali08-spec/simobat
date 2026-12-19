@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a2a5c">
+  <title>SIMOBAT — Sistem Informasi Manajemen Stok Obat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Logo SIMOBAT (dipakai berulang lewat <use>) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0a3d8f"/><stop offset="1" stop-color="#12b5b0"/>
+      </linearGradient>
+    </defs>
+    <symbol id="logo" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="14" fill="url(#logoGrad)"/>
+      <path d="M19.5 8h9v11.5H40v9H28.5V40h-9V28.5H8v-9h11.5z" fill="#fff"/>
+      <g transform="rotate(-40 35 35)">
+        <rect x="25" y="29.5" width="20" height="11" rx="5.5" fill="#0a2a5c"/>
+        <path d="M35 29.5h4.5a5.5 5.5 0 0 1 0 11H35z" fill="#5eead4"/>
+        <rect x="25" y="29.5" width="20" height="11" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="ambient ambient-three"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" id="brandLink" aria-label="SIMOBAT beranda">
+      <svg class="brand-logo" aria-hidden="true"><use href="#logo"/></svg>
+      <span><strong>SIMOBAT</strong><small>Sistem Informasi Manajemen Stok Obat</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="live-dot"></span><span class="top-caption" id="syncCaption">Layanan UKS</span>
+      <button class="icon-button" id="adminShortcut" title="Panel petugas (kode akses)" aria-label="Panel petugas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.500-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= LOGIN MAHASISWA ================= -->
+    <section class="screen login-screen active" id="loginScreen">
+      <div class="login-art" aria-hidden="true">
+        <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-ring"></div>
+        <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span><span class="spark s5"></span>
+        <span class="float-plus plus-a">+</span><span class="float-plus plus-b">+</span><span class="float-plus plus-c">+</span>
+        <div class="medical-case"><span class="case-handle"></span><span class="case-cross">+</span></div>
+        <div class="bottle bottle-large"><span class="bottle-cap"></span><span class="bottle-label"><b>+</b></span></div>
+        <div class="blister"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="capsule capsule-one"></div><div class="capsule capsule-two"></div><div class="capsule capsule-three"></div>
+        <div class="pill pill-one"></div><div class="pill pill-two"></div>
+        <div class="art-caption"><span class="pulse-icon">✚</span><span>Informasi &amp; pengambilan obat UKS dalam satu akses.</span></div>
+      </div>
+
+      <div class="login-panel glass-panel">
+        <div class="eyebrow"><span class="eyebrow-icon">✦</span> HALAMAN MAHASISWA</div>
+        <h1>Selamat Datang<span class="blue-dot">!</span></h1>
+        <p class="lead">Lengkapi identitas untuk melihat informasi obat dan membuat kode pengambilan di UKS.</p>
+        <form id="loginForm" class="login-form">
+          <label class="field"><span class="field-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+            <input id="studentName" type="text" placeholder="Nama Mahasiswa" autocomplete="name" required></label>
+          <label class="field"><span class="field-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h6"/></svg></span>
+            <input id="studentNim" type="text" placeholder="NIM" inputmode="numeric" required></label>
+          <label class="field"><span class="field-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.500V16c2.500 2 7.500 2 10 0v-4.500"/></svg></span>
+            <input id="studentProdi" type="text" placeholder="Program Studi" required></label>
+          <button class="primary-button full-button" type="submit"><span>Masuk ke Katalog Obat</span><b>→</b></button>
+        </form>
+        <p class="form-hint"><span>🔒</span> Identitas dipakai untuk mencatat pengambilan obat di UKS.</p>
+      </div>
+    </section>
+
+    <!-- ================= KATALOG ================= -->
+    <section class="screen catalog-screen" id="catalogScreen">
+      <div class="catalog-hero">
+        <div class="hero-copy">
+          <span class="eyebrow">KATALOG INFORMASI UKS</span>
+          <h1>Halo, <span id="helloName">Mahasiswa</span>!</h1>
+          <p>Lihat stok, pilih obat, lalu tunjukkan kode QR kepada petugas UKS.</p>
+          <div class="hero-actions">
+            <button class="ghost-button" id="myOrdersBtn" type="button">🧾 Pesanan Saya <span class="count-dot" id="myOrdersCount" hidden>0</span></button>
+            <button class="ghost-button accent" id="suggestBtn" type="button">💡 Saran Obat</button>
+          </div>
+        </div>
+        <div class="hero-illustration" aria-hidden="true"><span class="hero-pill">✚</span><span class="hero-heart">♡</span><div class="hero-bottle"></div></div>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="search-wrap"><span>⌕</span><input type="search" id="searchInput" placeholder="Cari nama atau golongan obat..."><button id="clearSearch" aria-label="Hapus pencarian">×</button></div>
+        <div class="result-count" id="resultCount"></div>
+      </div>
+      <div class="medicine-grid" id="medicineGrid"></div>
+      <div class="catalog-footnote">Informasi pada katalog bersifat edukatif. Penggunaan obat harus mengikuti petunjuk kemasan dan arahan tenaga kesehatan.</div>
+    </section>
+
+    <!-- ================= DETAIL ================= -->
+    <section class="screen detail-screen" id="detailScreen">
+      <div class="detail-topline">
+        <button class="back-button" id="backToCatalog">← <span>Kembali ke Katalog</span></button>
+        <span class="detail-user" id="detailUser">Mahasiswa</span>
+      </div>
+      <div class="detail-layout">
+        <article class="detail-product card-surface">
+          <div class="detail-image" id="detailImage"></div>
+          <div class="detail-product-name">
+            <span class="eyebrow">INFORMASI OBAT</span>
+            <h1 id="detailName">Obat</h1>
+            <span class="category-pill" id="detailCategory"></span>
+          </div>
+        </article>
+        <div class="detail-information">
+          <article class="info-card card-surface order-card" id="orderBox"></article>
+          <article class="info-card card-surface"><div class="info-icon">✚</div><div><span class="info-label">KEGUNAAN</span><p id="detailUse"></p></div></article>
+          <article class="info-card card-surface"><div class="info-icon">⌁</div><div><span class="info-label">KELUHAN YANG BERKAITAN</span><div class="tag-list" id="detailComplaints"></div></div></article>
+          <article class="info-card card-surface"><div class="info-icon">▤</div><div class="info-content"><span class="info-label">INFORMASI TAMBAHAN</span><div class="detail-meta" id="detailMeta"></div></div></article>
+        </div>
+      </div>
+      <div class="safety-note"><span class="safety-symbol">!</span><div><b>Perhatian</b><p>Informasi ini bukan diagnosis atau rekomendasi untuk mengonsumsi obat sendiri. Penggunaan obat harus mengikuti petunjuk kemasan dan arahan tenaga kesehatan.</p></div></div>
+    </section>
+
+    <!-- ================= PANEL PETUGAS ================= -->
+    <section class="screen admin-screen" id="adminScreen">
+      <aside class="sidebar">
+        <a class="brand sidebar-brand" href="#" data-admin-tab="dashboard">
+          <svg class="brand-logo" aria-hidden="true"><use href="#logo"/></svg>
+          <span><strong>SIMOBAT</strong><small>Panel Petugas UKS</small></span>
+        </a>
+        <nav class="side-nav">
+          <button class="side-link selected" data-admin-tab="dashboard"><span>▦</span> Dashboard <em class="badge" id="badgePending" hidden></em></button>
+          <button class="side-link" data-admin-tab="medicines"><span>⚕</span> Data Obat</button>
+          <button class="side-link" data-admin-tab="incoming"><span>↓</span> Obat Masuk &amp; Batch</button>
+          <button class="side-link" data-admin-tab="outgoing"><span>↑</span> Obat Keluar</button>
+          <button class="side-link" data-admin-tab="reports"><span>▤</span> Laporan Persediaan</button>
+          <button class="side-link" data-admin-tab="history"><span>◷</span> Riwayat Transaksi</button>
+          <button class="side-link" data-admin-tab="suggestions"><span>💡</span> Saran Obat <em class="badge" id="badgeSuggest" hidden></em></button>
+        </nav>
+        <button class="side-link side-settings" id="adminLogout"><span>↩</span> Kunci &amp; Keluar</button>
+      </aside>
+      <div class="admin-main">
+        <div class="admin-heading">
+          <div><span class="eyebrow">PENGELOLAAN UKS</span><h1 id="adminTitle">Dashboard</h1><p id="adminSubtitle">Ringkasan persediaan obat UKS</p></div>
+          <div class="admin-user"><span class="admin-avatar">🛡</span><span><b>Petugas UKS</b><small>Akses terverifikasi</small></span></div>
+        </div>
+        <div id="adminContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand"><svg class="footer-logo" aria-hidden="true"><use href="#logo"/></svg><i>Sehat Bersama, Melayani dengan Teknologi</i></div>
+    <span class="footer-divider"></span>
+    <span>SIMOBAT © 2026 · Sistem Informasi Manajemen Stok Obat</span>
+  </footer>
+
+  <div class="connect-overlay" id="connectOverlay" hidden><div class="connect-card"><div class="spinner"></div><b>Menghubungkan ke server data…</b><p id="connectMsg">Mohon tunggu sebentar.</p></div></div>
+  <div id="modalRoot" class="modal-root"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="qr.js"></script>
+  <script src="qr-decode.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
